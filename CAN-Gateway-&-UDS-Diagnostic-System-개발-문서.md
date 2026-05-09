@@ -9,18 +9,6 @@
 
 이 문서는 CAN Gateway & UDS Diagnostic System을 V-Model 흐름에 맞춰 요구사항, 기본설계, 상세설계, 검증 전략, 테스트 케이스로 정리한 GitHub Wiki용 문서이다.
 
-2026-05-01 초안 대비 최신 구현에서 바뀐 핵심은 다음과 같다.
-
-| 항목 | 2026-05-01 초안 | 2026-05-09 현재 구현 기준 |
-|---|---|---|
-| Board A 엔진 프레임 | `0x100` 단일 EngineData | `0x100`은 IGN 전용, RPM/Speed/Coolant는 `0x280`, `0x1A0`, `0x5A0`, `0x288`, 경고는 `0x481` |
-| Board B 엔진 처리 | `0x100` 해석 후 `0x280/0x1A0` 생성 | 라우팅 테이블 기반 CAN1 -> CAN2 포워딩, 엔진 payload 재생성 없음 |
-| Board D Body | `0x390` door/turn/lamp | 현재는 turn/brightness ECU: `0x531` Turn Status, `0x635` Brightness |
-| Board E ADAS 입력 | ADC 거리, lane, harsh brake, fault button | HC-SR04 front/rear 거리 + CAN speed/IGN, lane/harsh brake는 flag만 예약 |
-| ADAS warning 출력 | `0x480 mMotor_5` bit mapping | 현재 소스는 `0x5D6` parking assist gong 송신. `0x480` 상수와 DBC bit는 있으나 TX 구현 없음 |
-| UDS Gateway | ADAS DID server | 현재 코드에 `gateway_uds_server.c` 존재, CAN2 `0x714/0x77E`로 ADAS DID 응답 |
-| UDS front/rear DID | 2-byte big-endian | 현재 Gateway 응답은 front/rear 각각 1-byte cm. Board C pretty decoder는 2-byte 기대라 raw 확인 필요 |
-
 ## 2. V-Model 적용 범위
 
 ```mermaid
